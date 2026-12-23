@@ -4,12 +4,20 @@ This is how to transfer the contents of a glass—moving tea into an empty conta
 
 ### First Step
 
-![coffee](coffee-to-tea.png)
+![g1](g1.png)
 
 ### Second Step
 
-![empty](tea-to-empty.png)
+![g2](g2.png)
 
 ### Third Step
 
-![tea](tea-to-coffee.png)
+![g3](g3.png)
+
+### Fourth Step
+
+![g5](g5.png)
+
+### Fifth Step
+
+![g4](g4.png)
