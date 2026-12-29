@@ -1,42 +1,42 @@
-const coffee = document.querySelector(".coffee");
-const tea = document.querySelector(".tea");
-const empty = document.querySelector(".empty-media");
+const coffee = $(".coffee");
+const tea = $(".tea");
+const empty = $(".empty-media");
 let container = null;
 
-const teaWater = document.createElement("div");
-teaWater.classList.add("contain-tea");
-tea.appendChild(teaWater);
+const teaWater = $("<div></div>");
+teaWater.addClass("contain-tea");
+tea.append(teaWater);
 
-const coffeeWater = document.createElement("div");
-coffeeWater.classList.add("contain-coffee");
-coffee.appendChild(coffeeWater);
+const coffeeWater = $("<div></div>");
+coffeeWater.addClass("contain-coffee");
+coffee.append(coffeeWater);
 
-const emptyGlass = document.createElement("div");
-empty.appendChild(emptyGlass);
+const emptyGlass = $("<div></div>");
+empty.append(emptyGlass);
 
-empty.addEventListener("click", () => {
+empty.on("click", function () {
   if (container !== null) {
-    empty.appendChild(container);
+    empty.append(container);
     container = null;
   }
 });
 
-tea.addEventListener("click", () => {
-  if (container === null && tea.contains(teaWater)) {
+tea.on("click", function () {
+  if (container === null && $.contains(this, teaWater[0])) {
     container = teaWater;
-    tea.removeChild(container);
-  } else if (container !== null && !tea.contains(teaWater)) {
-    tea.appendChild(container);
+    $(container).remove();
+  } else if (container !== null && $(this).children().length === 0) {
+    tea.append(container);
     container = null;
   }
 });
 
-coffee.addEventListener("click", () => {
-  if (container === null && coffee.contains(coffeeWater)) {
+coffee.on("click", function () {
+  if (container === null && $.contains(this, coffeeWater[0])) {
     container = coffeeWater;
-    coffee.removeChild(container);
-  } else if (container !== null && !coffee.contains(coffeeWater)) {
-    coffee.appendChild(container);
+    $(container).remove();
+  } else if (container !== null && $(this).children().length === 0) {
+    coffee.append(container);
     container = null;
   }
 });
